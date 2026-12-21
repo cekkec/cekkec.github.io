@@ -1,0 +1,87 @@
+// News: one raised row box per entry, date on the left
+$news-accent: #2f6fed;
+
+.news {
+  .news-rows {
+    margin: 20px 0 12px;
+  }
+
+  .news-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 16px 24px 16px 0;
+    background: $white;
+    border: 1px solid $light-gray;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(57, 62, 70, 0.07), 0 1px 3px rgba(57, 62, 70, 0.04);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba($news-accent, 0.35);
+      box-shadow: 0 12px 26px rgba(57, 62, 70, 0.11), 0 2px 6px rgba(57, 62, 70, 0.05);
+    }
+  }
+
+  .news-row__date {
+    flex: 0 0 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 24px;
+    border-right: 1px solid $light-gray;
+  }
+
+  .news-row__month {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $news-accent;
+  }
+
+  .news-row__year {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 26px;
+    color: $dark;
+  }
+
+  .news-row__text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  @media only screen and (max-width: $mobile) {
+    .news-row {
+      padding: 14px 16px 14px 0;
+      border-radius: 14px;
+    }
+
+    .news-row__date {
+      flex-basis: 68px;
+      margin-right: 14px;
+    }
+
+    .news-row__month {
+      font-size: 11px;
+    }
+
+    .news-row__year {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    .news-row__text {
+      font-size: 15px;
+      line-height: 23px;
+    }
+  }
+}
