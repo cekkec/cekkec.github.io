@@ -36,7 +36,10 @@
   }
 
   .hero__image {
-    text-align: right;
+    display: flex;
+    align-items: center;      // keep the photo vertically centered next to the text
+    justify-content: flex-end;
+    height: 100%;
 
     img {
       width: 84%;
