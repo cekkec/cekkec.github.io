@@ -11,7 +11,7 @@ author:
   name: Eunki Cho
   image: cekkec95.jpg
   say-hello: Hello, I’m <strong>Eunki Cho</strong>
-  bio: "I’m currently pursuing a Ph.D. in <strong><span style='color: #6B46C1;'>Artificial Intelligence</span></strong> at <strong><span style='color: #3182CE;'>Kyung Hee University</span></strong>, working in the <strong><span style='color: #38A169;'>Augmented Intelligence (AMI) Laboratory</span></strong> under the supervision of Prof. <strong>Seong-Tae Kim</strong>.<br><br>My research focuses on <strong>reliable visual and multimodal intelligence</strong>, spanning <strong>computer vision</strong>, <strong>multimodal learning</strong>, and <strong>generative modeling</strong>. My long-term goal is to develop AI systems that can reliably perceive, understand, and interact with the physical world."
+  bio: "I’m currently pursuing a Ph.D. in <strong><span style='color: #6B46C1;'>Artificial Intelligence</span></strong> at <strong><span style='color: #3182CE;'>Kyung Hee University</span></strong>, working in the <strong><span style='color: #38A169;'>Augmented Intelligence (AMI) Laboratory</span></strong> under the supervision of Prof. <strong>Seong-Tae Kim</strong>.<br>My research focuses on <strong>Reliable Visual and Multimodal Intelligence</strong>, spanning <strong>Computer Vision</strong>, <strong>Multimodal Learning</strong>, and <strong>Generative Modeling</strong>. My long-term goal is to develop AI systems that can reliably perceive, understand, and interact with the physical world."
   # Designs, talks, and writes about <strong>web</strong>, <strong>ethics</strong>, <strong>privacy</strong>, and dev. I share design tutorials, free resources and inspiration. Loves <a href="#">music</a> & riding his bicycle.
 
 
@@ -20,7 +20,7 @@ author:
 google: https://scholar.google.com/citations?user=r8FMiNQAAAAJ&hl=ko
 linkedin: https://www.linkedin.com/in/eunki-cho-792281332/
 cv: /files/EunkiCho_CV.pdf
-instagram: https://www.instagram.com/eunki_the/
+# instagram: https://www.instagram.com/eunki_the/   # hidden from the site; uncomment to show the icon again
 lab: https://ami.khu.ac.kr/
 github: https://github.com/cekkec
 
