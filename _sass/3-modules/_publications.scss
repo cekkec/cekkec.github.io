@@ -1,0 +1,220 @@
+// Publications: three raised area cards + filtered paper list
+$pub-accent: #2f6fed;
+
+.pubs {
+  .pub-areas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 24px 0 28px;
+  }
+
+  .pub-area {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 24px;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: $white;
+    border: 1px solid $light-gray;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(57, 62, 70, 0.09), 0 2px 6px rgba(57, 62, 70, 0.05);
+    cursor: pointer;
+    appearance: none;
+    transition: transform .25s, box-shadow .25s, border-color .25s, opacity .25s;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(57, 62, 70, 0.14), 0 4px 10px rgba(57, 62, 70, 0.06);
+      outline: none;
+    }
+
+    &:focus-visible {
+      border-color: $pub-accent;
+    }
+
+    &[aria-pressed="true"] {
+      transform: translateY(-5px);
+      border-color: $pub-accent;
+      box-shadow: 0 0 0 3px rgba($pub-accent, 0.15), 0 20px 40px rgba($pub-accent, 0.16);
+    }
+  }
+
+  &.is-filtered .pub-area[aria-pressed="false"] {
+    opacity: .6;
+    box-shadow: 0 4px 12px rgba(57, 62, 70, 0.06);
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .pub-area__label {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $pub-accent;
+  }
+
+  .pub-area__title {
+    margin-bottom: 10px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 27px;
+    color: $dark;
+  }
+
+  .pub-area__desc {
+    flex: 1;
+    font-size: 16px;
+    line-height: 26px;
+    color: #6b7686;
+  }
+
+  .pub-area__count {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: $dark;
+
+    &:after {
+      content: " \2192";
+      color: $pub-accent;
+    }
+  }
+
+  .pub-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $light-gray;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #6b7686;
+  }
+
+  .pub-status__reset {
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: $pub-accent;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .pub-list {
+    margin: 0;
+  }
+
+  .pub-item {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 0;
+    border-bottom: 1px solid $light-gray;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .pub-item--plain {
+    padding: 20px 0;
+  }
+
+  .pub-item__thumb {
+    flex: 0 0 32%;
+
+    img {
+      display: block;
+      width: 100%;
+      max-height: 230px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+  }
+
+  .pub-item__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pub-item__area {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $pub-accent;
+  }
+
+  .pub-item__title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 26px;
+    letter-spacing: 0;
+  }
+
+  .pub-item__meta {
+    margin: 0 0 6px;
+  }
+
+  .pub-item__links {
+    margin: 0;
+    font-weight: 700;
+
+    a {
+      color: $pub-accent;
+
+      &:hover {
+        color: darken($pub-accent, 15%);
+      }
+    }
+
+    a + a:before {
+      content: "\00b7";
+      margin: 0 8px;
+      color: $gray;
+    }
+  }
+
+  @media only screen and (max-width: $tablet) {
+    .pub-areas {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .pub-area {
+      padding: 22px 22px 20px;
+    }
+
+    .pub-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .pub-item__thumb {
+      flex: none;
+    }
+  }
+}
