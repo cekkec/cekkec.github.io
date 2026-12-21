@@ -39,6 +39,30 @@ $pub-accent: #2f6fed;
     }
   }
 
+  .pub-area__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    color: $pub-accent;
+    background: rgba($pub-accent, 0.1);
+    border-radius: 14px;
+    transition: color .25s, background .25s;
+
+    svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .pub-area:hover .pub-area__icon,
+  .pub-area:focus-visible .pub-area__icon {
+    color: $white;
+    background: $pub-accent;
+  }
+
   .pub-area__label {
     margin-bottom: 6px;
     font-size: 13px;
@@ -211,6 +235,18 @@ $pub-accent: #2f6fed;
       border-radius: 16px;
     }
 
+    .pub-area__icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
     .pub-area__label {
       font-size: 11px;
       line-height: 16px;
@@ -251,6 +287,18 @@ $pub-accent: #2f6fed;
     .pub-area {
       padding: 14px 10px 12px;
       border-radius: 14px;
+    }
+
+    .pub-area__icon {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+
+      svg {
+        width: 19px;
+        height: 19px;
+      }
     }
 
     .pub-area__label {

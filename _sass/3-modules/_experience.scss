@@ -1,0 +1,76 @@
+// Research Experience / Collaborations: row boxes, date on the right
+$exp-accent: #2f6fed;
+
+.experience {
+  .experience__group + .experience__group {
+    margin-top: 32px;
+  }
+
+  .exp-rows {
+    margin: 20px 0 12px;
+  }
+
+  .exp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 12px;
+    padding: 18px 24px;
+    background: $white;
+    border: 1px solid $light-gray;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(57, 62, 70, 0.07), 0 1px 3px rgba(57, 62, 70, 0.04);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba($exp-accent, 0.35);
+      box-shadow: 0 12px 26px rgba(57, 62, 70, 0.11), 0 2px 6px rgba(57, 62, 70, 0.05);
+    }
+  }
+
+  .exp-row__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .exp-row__org {
+    font-weight: 700;
+    color: $dark;
+  }
+
+  .exp-row__role {
+    color: #6b7686;
+  }
+
+  .exp-row__date {
+    flex: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    color: $exp-accent;
+  }
+
+  @media only screen and (max-width: $mobile) {
+    .exp-row {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+
+    .exp-row__org,
+    .exp-row__role {
+      font-size: 15px;
+      line-height: 23px;
+    }
+  }
+}

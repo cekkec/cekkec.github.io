@@ -1,26 +1,22 @@
-<!-- _includes/research-experience.html -->
-<div class="container">
-  <div class="row">
-    <div class="col col-12">
-      <h4 class="section-title">💡 Research Experience</h4>
-      <ul class="experience-list" style="margin-top:1rem; padding-left:1rem;">
-        <li>
-          <strong>New York University, New York, NY</strong><br>
-          Visiting Scholar, Global AI Frontier Lab (Mar. 2025 – Aug. 2025)
-        </li>
-      </ul>
-    </div>
+{% comment %}
+  Home page: Research Experience + Research Collaborations as row boxes.
+  Data: _data/experience.yml
+{% endcomment %}
+<div class="container experience">
+  {% for group in site.data.experience %}
+  <div class="experience__group">
+    <h4 class="section-title">{{ group.title }}</h4>
+    <ul class="exp-rows list-reset">
+      {% for item in group.items %}
+      <li class="exp-row">
+        <div class="exp-row__body">
+          <span class="exp-row__org">{{ item.org }}</span>
+          <span class="exp-row__role">{{ item.role }}</span>
+        </div>
+        <span class="exp-row__date">{{ item.date }}</span>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
+  {% endfor %}
 </div>
-
-
-<!-- <div class="container">
-	<div class="row">
-		<div class="col col-12">
-			{% if site.posts.size > 0 %}
-				<h4 class="lates-title">💡 Research Experience</h4>
-			{% endif %}
-		</div>
-	</div>
-</div>
- -->

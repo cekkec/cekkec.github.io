@@ -4,14 +4,17 @@
 
 areas:
   - id: general-cv
+    icon: eye   # eye | pulse | globe (drawn in _includes/pub-icon.html)
     label: General CV
     title: General Computer Vision
     desc: Video object segmentation that stays robust to noisy labels and memory errors.
   - id: medical
+    icon: pulse
     label: Medical & Surgical
     title: Medical & Surgical AI
     desc: Scene graphs, instrument segmentation, and VQA for understanding surgical video.
   - id: remote-sensing
+    icon: globe
     label: Remote Sensing
     title: Remote Sensing
     desc: Change detection and captioning, with synthetic data to cut annotation cost.
@@ -36,6 +39,8 @@ papers:
     links:
       - name: Paper
         url: https://arxiv.org/abs/2605.01911
+      - name: Project
+        url: https://ailab-kyunghee.github.io/SurgCheck/
 
   - title: "TeCIS: Text-enhanced Cross-modal Instrument Segmentation in Surgical Video"
     area: medical
@@ -54,6 +59,10 @@ papers:
     links:
       - name: Paper
         url: https://arxiv.org/abs/2507.15541
+      - name: Project
+        url: https://ailab-kyunghee.github.io/SSG-Com/
+      - name: Code
+        url: https://github.com/ailab-kyunghee/SSG-Com
 
   - title: "PRISM: Pseudo-labeling and Region-based Inpainting for Synthetic Change Detection Modeling"
     area: remote-sensing

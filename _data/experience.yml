@@ -1,0 +1,17 @@
+# Research Experience and Research Collaborations (home page).
+# Each group becomes a titled block; each item becomes one row box.
+
+- title: "💡 Research Experience"
+  items:
+    - org: New York University (NYU), USA
+      date: Mar. 2025 – Aug. 2025
+      role: Visiting Scholar, Global AI Frontier Lab
+
+- title: "🤝 Research Collaborations"
+  items:
+    - org: Samsung Medical Center (SMC), Republic of Korea
+      date: 2024 – Present
+      role: Collaborative Research on AI-based Surgical Scene Understanding
+    - org: Inspace, Republic of Korea
+      date: 2024 – Present
+      role: Collaborative Research on Remote Sensing Change Detection
