@@ -1,15 +1,20 @@
 ---
 layout: page
 title: About
+heading: About Me
 permalink: /about/
 image: EunkiCho.jpg
 nav_order: 1
 ---
 
-Hello, my name is Eunki Cho, and I am currently a Ph.D. candidate in Artificial Intelligence at Kyung Hee University. My research is supervised by Prof. Seong-Tae Kim at the Augmented Intelligence (AMI) Laboratory.
+Hello! I’m Eunki Cho, a Ph.D. student in Artificial Intelligence at Kyung Hee University, advised by Prof. Seong-Tae Kim in the Augmented Intelligence (AMI) Laboratory.
 
-My primary research interests focus on advancing mask segmentation techniques across various domains and developing robust methodologies to effectively leverage these advancements. Specifically, within the computer vision domain, I have concentrated on mitigating uncertainties between predicted masks and ground truth annotations in Video Object Segmentation (VOS) to enhance the robustness and reliability of model training.
+My research is driven by a fundamental question:
 
-Further extending my research scope, I have explored applications in medical imaging and remote sensing, actively employing predicted segmentation outcomes and detection box data. More specifically, my research involves generating synthetic datasets from predicted masks to address significant challenges associated with the high cost and time-intensive nature of dataset creation, as well as developing mask-based graph structures to improve domain-specific model comprehension.
+<p class="about-question">How can AI reliably perceive, understand, and interact with the world under uncertainty?</p>
 
-In future research endeavors, I aim to continue exploring diverse segmentation-related tasks, focusing on enhancing model interpretability and domain-specific understanding. Besides my research, I enjoy staying active through sports and exploring new places by traveling.
+Real-world information is often incomplete, ambiguous, and inconsistent. I am particularly interested in how AI systems can determine what information to trust, learn from imperfect supervision, and integrate complementary information across time, modalities, and tasks.
+
+My research began with video object segmentation, where I investigated how the reliability of temporal memory and training annotations affects visual perception. This work led me to explore broader challenges in visual and multimodal understanding, including structured scene representation, vision-language learning, and selective information sharing across tasks. I have also explored generative modeling as a means of addressing data scarcity and expanding learning opportunities. Much of this research has been grounded in real-world applications, particularly surgical video analysis and remote sensing.
+
+Looking ahead, I aim to extend these research principles to embodied and physical AI. I am especially interested in how AI systems can build an understanding of dynamic environments, anticipate the consequences of their actions, and make reliable decisions in unfamiliar situations.

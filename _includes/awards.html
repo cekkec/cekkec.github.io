@@ -1,23 +1,13 @@
-<!-- _includes/awards.html -->
-<div class="container">
-  <div class="row">
-    <div class="col col-12">
-      <h4 class="section-title">🏆 Awards & Honors</h4>
-      <p style="margin-top:1rem;">
-        <li>1st Place in the MICCAI 2024 PhaKIR Challenge (Surgical Instrument Instance Segmentation, EndoVis Challenge), Oct. 2024
-      </p>
-    </div>
-  </div>
+{% comment %} Home page: Awards & Honors as row boxes (same style as Research Experience). {% endcomment %}
+<div class="container experience">
+  <h4 class="section-title">🏆 Awards & Honors</h4>
+  <ul class="exp-rows list-reset">
+    <li class="exp-row">
+      <div class="exp-row__body">
+        <span class="exp-row__org">1st Place, MICCAI 2024 PhaKIR Challenge</span>
+        <span class="exp-row__role">Surgical Instrument Instance Segmentation, EndoVis Challenge</span>
+      </div>
+      <span class="exp-row__date">Oct. 2024</span>
+    </li>
+  </ul>
 </div>
-
-
-<!-- <div class="container">
-	<div class="row">
-		<div class="col col-12">
-			{% if site.posts.size > 0 %}
-				<h4 class="lates-title">🏆 Awards & Honors</h4>
-			{% endif %}
-		</div>
-	</div>
-</div>
- -->

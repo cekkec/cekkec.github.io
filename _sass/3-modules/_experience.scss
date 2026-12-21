@@ -58,6 +58,32 @@ $exp-accent: #2f6fed;
     color: $exp-accent;
   }
 
+  // label on the left, venue chips next to it (Reviewer Service)
+  .exp-row--chips {
+    justify-content: flex-start;
+
+    .exp-row__org {
+      flex: 0 0 110px;
+    }
+  }
+
+  .exp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .exp-chip {
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: .5px;
+    color: $exp-accent;
+    background: rgba($exp-accent, 0.1);
+    border-radius: 999px;
+  }
+
   @media only screen and (max-width: $mobile) {
     .exp-row {
       flex-direction: column-reverse;
@@ -65,6 +91,15 @@ $exp-accent: #2f6fed;
       gap: 4px;
       padding: 14px 16px;
       border-radius: 14px;
+    }
+
+    .exp-row--chips {
+      flex-direction: column;
+      gap: 8px;
+
+      .exp-row__org {
+        flex: none;
+      }
     }
 
     .exp-row__org,
