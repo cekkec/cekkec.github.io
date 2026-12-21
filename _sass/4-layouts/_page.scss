@@ -42,6 +42,49 @@
     margin: 30px 0;
   }
 
+  // photo on the left, text on the right (pages with `image:` in their front matter)
+  .page__body--with-photo {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+
+    .page__photo {
+      flex: 0 0 30%;
+
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 5 / 6;      // crop the wide photo to a portrait frame around the center
+        object-fit: cover;
+        object-position: center;
+        margin: 6px 0 0;
+        border: 1px solid $light-gray;
+        border-radius: 16px;
+        box-shadow: 0 12px 28px rgba(57, 62, 70, 0.12), 0 2px 6px rgba(57, 62, 70, 0.06);
+      }
+    }
+
+    .page__content {
+      flex: 1;
+      min-width: 0;
+
+      > :first-child {
+        margin-top: 0;
+      }
+    }
+
+    @media only screen and (max-width: $tablet) {
+      flex-direction: column;
+      gap: 28px;
+
+      .page__photo {
+        flex: none;
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  }
+
   // highlighted research question on the About page (same raised-box look as the home page)
   .about-question {
     margin: 28px 0;

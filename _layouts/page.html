@@ -10,11 +10,6 @@ layout: default
 		</div>
 	</div>
 
-	{% if page.image %}
-	<div class="page__head">
-		<div class="page-image" style="background-image: url({{site.baseurl}}/images/{{page.image}})"></div>
-	</div>
-	{% endif %}
 </div>
 
 
@@ -23,8 +18,15 @@ layout: default
 		<!-- begin page -->
 <!-- 		<article class="page col col-8 col-t-10 col-m-12"> -->
 		<article class="page col col-12 col-t-12 col-m-12">
-			<div class="page__content">
-				{{ content }}
+			<div class="page__body{% if page.image %} page__body--with-photo{% endif %}">
+				{% if page.image %}
+				<div class="page__photo">
+					<img src="{{site.baseurl}}/images/{{page.image}}" alt="{{ site.data.settings.author.name }}">
+				</div>
+				{% endif %}
+				<div class="page__content">
+					{{ content }}
+				</div>
 			</div>
 		</article>
 		<!-- end page -->
