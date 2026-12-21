@@ -6,7 +6,7 @@ $pub-accent: #2f6fed;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    margin: 24px 0 28px;
+    margin: 24px 0 12px;
   }
 
   .pub-area {
@@ -16,6 +16,7 @@ $pub-accent: #2f6fed;
     font: inherit;
     color: inherit;
     text-align: left;
+    text-decoration: none;
     background: $white;
     border: 1px solid $light-gray;
     border-radius: 22px;
@@ -26,6 +27,8 @@ $pub-accent: #2f6fed;
 
     &:hover,
     &:focus-visible {
+      color: inherit;
+      border-color: rgba($pub-accent, 0.45);
       transform: translateY(-5px);
       box-shadow: 0 20px 40px rgba(57, 62, 70, 0.14), 0 4px 10px rgba(57, 62, 70, 0.06);
       outline: none;
@@ -33,21 +36,6 @@ $pub-accent: #2f6fed;
 
     &:focus-visible {
       border-color: $pub-accent;
-    }
-
-    &[aria-pressed="true"] {
-      transform: translateY(-5px);
-      border-color: $pub-accent;
-      box-shadow: 0 0 0 3px rgba($pub-accent, 0.15), 0 20px 40px rgba($pub-accent, 0.16);
-    }
-  }
-
-  &.is-filtered .pub-area[aria-pressed="false"] {
-    opacity: .6;
-    box-shadow: 0 4px 12px rgba(57, 62, 70, 0.06);
-
-    &:hover {
-      opacity: 1;
     }
   }
 
@@ -89,30 +77,49 @@ $pub-accent: #2f6fed;
     }
   }
 
-  .pub-status {
+  .pub-tabs {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 8px;
+    padding-bottom: 20px;
     border-bottom: 1px solid $light-gray;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: .5px;
-    color: #6b7686;
   }
 
-  .pub-status__reset {
-    padding: 0;
+  .pub-tab {
+    padding: 8px 16px;
     font: inherit;
+    font-size: 14px;
     font-weight: 700;
-    color: $pub-accent;
-    background: none;
-    border: 0;
+    line-height: 20px;
+    color: #6b7686;
+    background: $white;
+    border: 1px solid $light-gray;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(57, 62, 70, 0.05);
     cursor: pointer;
+    appearance: none;
+    transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
 
-    &[hidden] {
-      display: none;
+    &:hover,
+    &:focus-visible {
+      color: $pub-accent;
+      border-color: rgba($pub-accent, 0.45);
+      outline: none;
     }
+
+    &[aria-pressed="true"] {
+      color: $white;
+      background: $pub-accent;
+      border-color: $pub-accent;
+      box-shadow: 0 6px 14px rgba($pub-accent, 0.28);
+    }
+  }
+
+  .pub-tab__count {
+    margin-left: 4px;
+    font-weight: 400;
+    opacity: .75;
   }
 
   .pub-list {
@@ -133,10 +140,6 @@ $pub-accent: #2f6fed;
     &[hidden] {
       display: none;
     }
-  }
-
-  .pub-item--plain {
-    padding: 20px 0;
   }
 
   .pub-item__thumb {

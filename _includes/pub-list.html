@@ -1,0 +1,83 @@
+{% comment %}
+  Research page: every paper with its figure and details, filterable by area.
+  Opening /research/#<area-id> (e.g. from a home-page card) pre-selects that area.
+  Data: _data/publications.yml
+{% endcomment %}
+{% assign areas = site.data.publications.areas %}
+{% assign papers = site.data.publications.papers %}
+<div class="container pubs" data-pubs>
+  <div class="row">
+    <div class="col col-12">
+      <h4 class="section-title">📚 Publications</h4>
+    </div>
+  </div>
+
+  <div class="pub-tabs" role="group" aria-label="Filter publications by research area">
+    <button type="button" class="pub-tab" data-area="" aria-pressed="true">All <span class="pub-tab__count">{{ papers | size }}</span></button>
+    {% for area in areas %}
+    {% assign count = papers | where: "area", area.id | size %}
+    <button type="button" class="pub-tab" data-area="{{ area.id }}" aria-pressed="false">{{ area.label }} <span class="pub-tab__count">{{ count }}</span></button>
+    {% endfor %}
+  </div>
+
+  <ul class="pub-list list-reset">
+    {% for paper in papers %}
+    {% assign area = areas | where: "id", paper.area | first %}
+    <li class="pub-item" data-area="{{ paper.area }}">
+      {% if paper.image %}
+      <div class="pub-item__thumb">
+        <img src="{{ site.baseurl }}/images/publications/{{ paper.image }}" alt="{{ paper.title | escape }}" loading="lazy">
+      </div>
+      {% endif %}
+      <div class="pub-item__body">
+        <span class="pub-item__area">{{ area.label }}</span>
+        <h5 class="pub-item__title">{{ paper.title }}</h5>
+        <p class="pub-item__meta">
+          {{ paper.authors }}<br>
+          <em>{{ paper.venue }}</em>
+        </p>
+        <p class="pub-item__links">
+          {% for link in paper.links %}{% if link.url and link.url != "" %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>{% endif %}{% endfor %}
+        </p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-pubs]');
+  if (!root) return;
+  var tabs = root.querySelectorAll('.pub-tab');
+  var items = root.querySelectorAll('.pub-item');
+
+  function known(area) {
+    return Array.prototype.some.call(tabs, function (t) { return t.dataset.area === area; });
+  }
+
+  function select(area) {
+    if (!known(area)) area = '';
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.setAttribute('aria-pressed', tab.dataset.area === area ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(items, function (item) {
+      item.hidden = !!area && item.dataset.area !== area;
+    });
+  }
+
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      var area = tab.dataset.area;
+      select(area);
+      if (window.history && history.replaceState) {
+        history.replaceState(null, '', area ? '#' + area : location.pathname + location.search);
+      }
+    });
+  });
+
+  function fromHash() { select(decodeURIComponent(location.hash.replace('#', ''))); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>

@@ -1,12 +1,11 @@
 {% comment %}
-  Publications grouped by research area.
-  Three raised cards act as filters; the paper list below follows the selection.
-  Usage: {% include pub-areas.html thumbs=true %}   (thumbs=false hides thumbnails)
-  Data:  _data/publications.yml
+  Home page: three raised research-area cards.
+  Each card links to the Research page with that area pre-selected.
+  Data: _data/publications.yml
 {% endcomment %}
 {% assign areas = site.data.publications.areas %}
 {% assign papers = site.data.publications.papers %}
-<div class="container pubs" data-pubs>
+<div class="container pubs">
   <div class="row">
     <div class="col col-12">
       <h4 class="section-title">📚 Publications</h4>
@@ -16,80 +15,12 @@
   <div class="pub-areas">
     {% for area in areas %}
     {% assign count = papers | where: "area", area.id | size %}
-    <button type="button" class="pub-area" data-area="{{ area.id }}" aria-pressed="false">
+    <a class="pub-area" href="{{ site.baseurl }}/research/#{{ area.id }}">
       <span class="pub-area__label">{{ area.label }}</span>
       <span class="pub-area__title">{{ area.title }}</span>
       <span class="pub-area__desc">{{ area.desc }}</span>
       <span class="pub-area__count">{{ count }} paper{% if count != 1 %}s{% endif %}</span>
-    </button>
+    </a>
     {% endfor %}
   </div>
-
-  <div class="pub-status">
-    <span class="pub-status__text" data-pubs-status>All publications ({{ papers | size }})</span>
-    <button type="button" class="pub-status__reset" data-pubs-reset hidden>Show all</button>
-  </div>
-
-  <ul class="pub-list list-reset">
-    {% for paper in papers %}
-    {% assign area = areas | where: "id", paper.area | first %}
-    <li class="pub-item{% unless include.thumbs %} pub-item--plain{% endunless %}" data-area="{{ paper.area }}">
-      {% if include.thumbs and paper.image %}
-      <div class="pub-item__thumb">
-        <img src="{{ site.baseurl }}/images/publications/{{ paper.image }}" alt="{{ paper.title | escape }}" loading="lazy">
-      </div>
-      {% endif %}
-      <div class="pub-item__body">
-        <span class="pub-item__area">{{ area.label }}</span>
-        <h5 class="pub-item__title">{{ paper.title }}</h5>
-        <p class="pub-item__meta">
-          {{ paper.authors }}<br>
-          <em>{{ paper.venue }}</em>
-        </p>
-        <p class="pub-item__links">
-          {% for link in paper.links %}{% if link.url and link.url != "" %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>{% endif %}{% endfor %}
-        </p>
-      </div>
-    </li>
-    {% endfor %}
-  </ul>
 </div>
-
-<script>
-(function () {
-  var roots = document.querySelectorAll('[data-pubs]');
-  Array.prototype.forEach.call(roots, function (root) {
-    if (root.dataset.ready) return;
-    root.dataset.ready = '1';
-    var cards = root.querySelectorAll('.pub-area');
-    var items = root.querySelectorAll('.pub-item');
-    var status = root.querySelector('[data-pubs-status]');
-    var reset = root.querySelector('[data-pubs-reset]');
-    var allText = status.textContent;
-
-    function select(area) {
-      var shown = 0, label = '';
-      Array.prototype.forEach.call(cards, function (card) {
-        var on = card.dataset.area === area;
-        card.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (on) label = card.querySelector('.pub-area__title').textContent;
-      });
-      root.classList.toggle('is-filtered', !!area);
-      Array.prototype.forEach.call(items, function (item) {
-        var show = !area || item.dataset.area === area;
-        item.hidden = !show;
-        if (show) shown++;
-      });
-      status.textContent = area ? label + ' (' + shown + ')' : allText;
-      reset.hidden = !area;
-    }
-
-    Array.prototype.forEach.call(cards, function (card) {
-      card.addEventListener('click', function () {
-        select(card.getAttribute('aria-pressed') === 'true' ? '' : card.dataset.area);
-      });
-    });
-    reset.addEventListener('click', function () { select(''); });
-  });
-})();
-</script>
