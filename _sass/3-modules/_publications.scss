@@ -198,13 +198,35 @@ $pub-accent: #2f6fed;
   }
 
   @media only screen and (max-width: $tablet) {
+    // keep the three cards on one row; just make them more compact
     .pub-areas {
-      grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 12px;
     }
 
     .pub-area {
-      padding: 22px 22px 20px;
+      padding: 18px 16px 16px;
+      border-radius: 16px;
+    }
+
+    .pub-area__label {
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: .5px;
+    }
+
+    .pub-area__title {
+      font-size: 16px;
+      line-height: 21px;
+    }
+
+    .pub-area__desc {
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .pub-area__count {
+      margin-top: 12px;
+      font-size: 12px;
     }
 
     .pub-item {
@@ -215,6 +237,36 @@ $pub-accent: #2f6fed;
 
     .pub-item__thumb {
       flex: none;
+    }
+  }
+
+  @media only screen and (max-width: $mobile) {
+    .pub-areas {
+      gap: 8px;
+    }
+
+    .pub-area {
+      padding: 14px 10px 12px;
+      border-radius: 14px;
+    }
+
+    .pub-area__label {
+      font-size: 9px;
+      line-height: 14px;
+    }
+
+    .pub-area__title {
+      margin-bottom: 0;
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .pub-area__desc {
+      display: none;
+    }
+
+    .pub-area__count {
+      font-size: 11px;
     }
   }
 }
