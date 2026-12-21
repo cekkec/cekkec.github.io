@@ -16,9 +16,10 @@
     {% for area in areas %}
     {% assign count = papers | where: "area", area.id | size %}
     <a class="pub-area" href="{{ site.baseurl }}/research/#{{ area.id }}">
-      <span class="pub-area__icon" aria-hidden="true">{% include pub-icon.html name=area.icon %}</span>
-      <span class="pub-area__label">{{ area.label }}</span>
-      <span class="pub-area__title">{{ area.title }}</span>
+      <span class="pub-area__head">
+        <span class="pub-area__icon" aria-hidden="true">{% include pub-icon.html name=area.icon %}</span>
+        <span class="pub-area__title">{{ area.title }}</span>
+      </span>
       <span class="pub-area__desc">{{ area.desc }}</span>
       <span class="pub-area__count">{{ count }} paper{% if count != 1 %}s{% endif %}</span>
     </a>
